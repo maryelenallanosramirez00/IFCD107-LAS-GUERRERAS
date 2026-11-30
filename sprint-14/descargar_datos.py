@@ -2,7 +2,7 @@ import csv
 import hashlib
 import shutil
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from huggingface_hub import hf_hub_download
 
@@ -19,39 +19,38 @@ MD5_ESPERADO = "c870563e10d0fe13f94870c49137f5a9"
 TOTAL_ESPERADO = 18160
 
 CARPETA_PROYECTO = Path(__file__).resolve().parent.parent
+RUTA_CSV = CARPETA_PROYECTO / "sprint-14" / "plantvillage_tomate_metadata_auditado.csv"
 CARPETA_DATOS = CARPETA_PROYECTO / "data"
 
-NOMBRE_CSV = "plantvillage_tomate_metadata_auditado.csv"
-
 
 # --------------------------------------------------
-# 2. LOCALIZAR EL CSV AUDITADO
+# 2. COMPROBAR EL CSV
 # --------------------------------------------------
 
-archivos_csv = list(CARPETA_PROYECTO.rglob(NOMBRE_CSV))
+if not RUTA_CSV.is_file():
+    raise FileNotFoundError(f"No se encuentra el CSV: {RUTA_CSV}")
 
-archivos_csv = [
-    ruta for ruta in archivos_csv
-    if "data" not in ruta.parts
-    and ".git" not in ruta.parts
-]
+with open(RUTA_CSV, "r", encoding="utf-8-sig", newline="") as archivo:
+    lector = csv.DictReader(archivo)
+    rutas_imagenes = [fila["image_path"] for fila in lector]
 
-if len(archivos_csv) != 1:
-    raise FileNotFoundError(
-        f"Se esperaba encontrar un único CSV llamado {NOMBRE_CSV}. "
-        f"Encontrados: {len(archivos_csv)}"
+if len(rutas_imagenes) != TOTAL_ESPERADO:
+    raise ValueError(
+        f"Se esperaban {TOTAL_ESPERADO} registros, "
+        f"pero se encontraron {len(rutas_imagenes)}."
     )
 
-ruta_csv = archivos_csv[0]
+if len(set(rutas_imagenes)) != TOTAL_ESPERADO:
+    raise ValueError("El CSV contiene rutas duplicadas.")
 
-print("CSV encontrado:", ruta_csv)
+print("CSV correcto:", len(rutas_imagenes), "registros")
 
 
 # --------------------------------------------------
-# 3. DESCARGAR EL ZIP CON SU REVISIÓN EXACTA
+# 3. DESCARGAR DATASET
 # --------------------------------------------------
 
-print("\nDescargando dataset desde Hugging Face...")
+print("\nDescargando PlantVillage...")
 
 ruta_zip = hf_hub_download(
     repo_id=REPOSITORIO,
@@ -60,11 +59,11 @@ ruta_zip = hf_hub_download(
     revision=REVISION
 )
 
-print("Descarga completada.")
+print("ZIP descargado:", ruta_zip)
 
 
 # --------------------------------------------------
-# 4. COMPROBAR EL MD5
+# 4. VERIFICAR MD5
 # --------------------------------------------------
 
 print("\nComprobando integridad del ZIP...")
@@ -80,45 +79,16 @@ md5_calculado = md5.hexdigest()
 print("MD5 calculado:", md5_calculado)
 
 if md5_calculado != MD5_ESPERADO:
-    raise ValueError(
-        "El MD5 no coincide. No se extraerán los datos."
-    )
+    raise ValueError("El MD5 no coincide. Se cancela la extracción.")
 
-print("MD5 correcto.")
+print("MD5 verificado correctamente.")
 
 
 # --------------------------------------------------
-# 5. LEER LAS RUTAS DEL CSV
+# 5. COMPROBAR RUTAS DENTRO DEL ZIP
 # --------------------------------------------------
 
-print("\nLeyendo imágenes del CSV...")
-
-rutas_imagenes = []
-
-with open(ruta_csv, "r", encoding="utf-8-sig", newline="") as archivo:
-    lector = csv.DictReader(archivo)
-
-    for fila in lector:
-        ruta = fila["image_path"].replace("\\", "/")
-        rutas_imagenes.append(ruta)
-
-if len(rutas_imagenes) != TOTAL_ESPERADO:
-    raise ValueError(
-        f"Se esperaban {TOTAL_ESPERADO} registros, "
-        f"pero se encontraron {len(rutas_imagenes)}."
-    )
-
-if len(set(rutas_imagenes)) != TOTAL_ESPERADO:
-    raise ValueError("Hay rutas duplicadas en el CSV.")
-
-print("Registros encontrados:", len(rutas_imagenes))
-
-
-# --------------------------------------------------
-# 6. EXTRAER ÚNICAMENTE LAS IMÁGENES DEL CSV
-# --------------------------------------------------
-
-print("\nExtrayendo imágenes auditadas...")
+print("\nComprobando imágenes dentro del ZIP...")
 
 CARPETA_DATOS.mkdir(parents=True, exist_ok=True)
 
@@ -128,7 +98,6 @@ with zipfile.ZipFile(ruta_zip, "r") as zip_ref:
 
     nombres_zip = set(zip_ref.namelist())
 
-    # Comprobar que todas las imágenes están en el ZIP
     faltantes = [
         ruta for ruta in rutas_imagenes
         if ruta not in nombres_zip
@@ -136,19 +105,26 @@ with zipfile.ZipFile(ruta_zip, "r") as zip_ref:
 
     if faltantes:
         raise FileNotFoundError(
-            f"Hay {len(faltantes)} imágenes del CSV "
-            "que no aparecen en el ZIP."
+            f"Hay {len(faltantes)} imágenes que no aparecen en el ZIP."
         )
+
+    print("Las 18.160 rutas están presentes en el ZIP.")
+
+
+    # --------------------------------------------------
+    # 6. EXTRAER SOLO LAS IMÁGENES AUDITADAS
+    # --------------------------------------------------
+
+    print("\nExtrayendo imágenes...")
 
     for ruta in rutas_imagenes:
 
-        ruta_relativa = Path(ruta)
+        ruta_relativa = PurePosixPath(ruta)
 
         if ruta_relativa.is_absolute() or ".." in ruta_relativa.parts:
             raise ValueError(f"Ruta no válida: {ruta}")
 
-        destino = CARPETA_DATOS / ruta_relativa
-
+        destino = CARPETA_DATOS.joinpath(*ruta_relativa.parts)
         destino.parent.mkdir(parents=True, exist_ok=True)
 
         with zip_ref.open(ruta) as origen:
@@ -158,18 +134,25 @@ with zipfile.ZipFile(ruta_zip, "r") as zip_ref:
         extraidas += 1
 
         if extraidas % 1000 == 0:
-            print(f"Imágenes extraídas: {extraidas}")
+            print("Imágenes extraídas:", extraidas)
 
 
 # --------------------------------------------------
-# 7. RESULTADO FINAL
+# 7. VERIFICACIÓN FINAL
 # --------------------------------------------------
 
-print("\nDescarga y extracción finalizadas.")
+encontradas = sum(
+    (CARPETA_DATOS.joinpath(*PurePosixPath(ruta).parts)).is_file()
+    for ruta in rutas_imagenes
+)
+
+print("\nRESULTADO FINAL")
 print("Imágenes extraídas:", extraidas)
+print("Imágenes verificadas:", encontradas)
+print("Imágenes faltantes:", TOTAL_ESPERADO - encontradas)
 print("Carpeta de destino:", CARPETA_DATOS)
 
-if extraidas != TOTAL_ESPERADO:
-    raise RuntimeError("El número de imágenes extraídas no coincide.")
+if extraidas != TOTAL_ESPERADO or encontradas != TOTAL_ESPERADO:
+    raise RuntimeError("La extracción no se ha completado correctamente.")
 
-print("Comprobación final correcta.")
+print("\nDESCARGA Y EXTRACCIÓN CORRECTAS")
