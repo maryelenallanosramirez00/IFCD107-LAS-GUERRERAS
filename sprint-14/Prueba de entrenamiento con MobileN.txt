@@ -1,0 +1,31 @@
+Prueba de entrenamiento con MobileNetV2
+
+Se realizó una prueba de entrenamiento de MobileNetV2 durante 1 época, utilizando una muestra de 100 imágenes del conjunto de entrenamiento (10 imágenes por clase).
+
+Configuración:
+
+Modelo: MobileNetV2 con pesos preentrenados de ImageNet.
+
+Hardware: GPU NVIDIA Tesla T4.
+
+Tamaño de imagen: 224 × 224 píxeles.
+
+Imágenes utilizadas: 100.
+
+Número de clases: 10.
+
+Épocas: 1.
+
+Lotes: 7.
+
+Resultados:
+
+Pérdida media: 2,2039.
+
+Tiempo de entrenamiento: 5,03 segundos (0,0839 minutos).
+
+Conclusión:
+
+La prueba permitió comprobar que MobileNetV2 puede ejecutarse correctamente utilizando la GPU Tesla T4. El entrenamiento de una época sobre una muestra de 100 imágenes tardó 5,03 segundos.
+
+Nota: el tiempo registrado corresponde únicamente al bucle de entrenamiento, no incluye la descarga de datos, preparación de imágenes ni carga de pesos del modelo. Es una prueba preliminar y no representa el tiempo de entrenamiento del conjunto completo.
