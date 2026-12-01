@@ -27,6 +27,10 @@
 |---|---|---|---|---|
 | [Hugging Face – mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage). Fuente original: Hughes, D. P. y Salathé, M. (2015), *An open access repository of images on plant health to enable the development of mobile disease diagnostics*. | CC BY-SA 3.0, según la ficha de Hugging Face;  es una licencia libre, reconocida para contenidos y bases de datos, aunque no es una licencia de software.Entrenar modelos de Machine Learning. Utilizarlas con fines comerciales. | PlantVillage: 54.305 imágenes. Subconjunto de tomate: 18.160 imágenes en 10 clases (1 sana y 9 enfermedades): 14.521 para train y 3.639 para test. | `image`, `image_path`, `label` y `leaf_id`. | Imágenes tomadas en condiciones controladas, por lo que pueden diferir de fotografías reales de campo. Posible desbalance entre clases. Hay que comprobar nulos y duplicados tras la descarga y revisar `leaf_id` para evitar fugas de información entre train y test; si corresponde, separar por grupos. |
 
+Licencia: CC BY-SA 3.0 Unported (Creative Commons Atribución-CompartirIgual).
+La licencia está declarada expresamente en la ficha oficial de Hugging Face y en la publicación original de Hughes y Salathé (2015). Esta publicación indica que el conjunto de imágenes se distribuye bajo dicha licencia y establece que los algoritmos entrenados con estos datos también quedan sujetos a sus condiciones.
+Se permite el uso y la adaptación del conjunto de datos, incluido el uso comercial, respetando las obligaciones de atribución y compartir bajo la misma licencia cuando corresponda. Se conserva la referencia a la fuente original y a la versión exacta utilizada. Aunque existe una declaración de licencia para el conjunto, no se ha podido verificar documentalmente la titularidad individual de los derechos de todas las fotografías.
+
 ## 5. Métrica de éxito y baseline
 
 - **Métrica de negocio:**Reducir el tiempo de detección de enfermedades en hojas de tomate en un 30 %, respecto a la inspección visual manual.
