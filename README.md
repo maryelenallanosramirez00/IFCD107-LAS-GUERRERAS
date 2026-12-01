@@ -8,11 +8,7 @@
 |Marisol Monroy|---|---|
 |Mary Elena Llanos Ramírez|maryelenallanosramirez00|crum Master|
 |Cande Pérez Mesa | | |
-|Montse Salazar Hernández | | |
-|Juan José Abreu Socorro | | |
-
-
-
+|Montse Salazar Hernández | | 
 
 
 
