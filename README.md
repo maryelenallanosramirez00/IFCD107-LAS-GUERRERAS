@@ -5,9 +5,13 @@
 ## Equipo
 
 | Persona | Usuario de GitHub | Rol en el sprint actual |
+
 |Marisol Monroy|
+
 |Mary Elena Llanos Ramírez|Scrum Master|
+
 |Cande Pérez Mesa |
+
 |Montse Salazar Hernández |
 
 
