@@ -123,4 +123,4 @@ Test: 3.634 imágenes (20 %)
 
 ---
 
-**Firmas del equipo (nombres):** Elena Cande Marisol Montse · **Respuesta del docente:** ☐ GO ☐ GO con cambios ☐ NO-GO — Comentarios: ______
+**Firmas del equipo (nombres):** Elena, Cande, Marisol, Montse · **Respuesta del docente:** ☐ GO ☐ GO con cambios ☐ NO-GO — Comentarios: ______
