@@ -36,7 +36,7 @@ Autoevaluaciones individuales de las cuatro integrantes.
   - Persona 3:Marisol: identificación, preparación y auditoría de los datos.
   - Persona 3:Elena: revisión de riesgos éticos, métricas, partición de datos y baseline.
 - **Cómo reproducirlo:** 
-  Abrir el repositorio: IFCD107-LAS-GUERRERAS.
+  Abrir el repositorio: [IFCD107-LAS-GUERRERAS.](https://github.com/maryelenallanosramirez00/IFCD107-LAS-GUERRERAS/tree/main)
 
 
 
