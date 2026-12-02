@@ -45,7 +45,7 @@ Esta información permite identificar el entorno de ejecución y facilitar la re
 
 Se prepara un registro en formato CSV para guardar cada experimento.
 
-Archivo previsto: `experimentos/registro.csv`
+Archivo generado: registro.csv
 
 El registro contiene 12 campos:
 
@@ -73,7 +73,7 @@ Se trabajan los siguientes modelos:
 1. Baseline.
 2. Regresión logística.
 3. Random Forest.
-4. HistGradientBoosting.
+4. MLPClassifier.
 
 La evaluación utiliza:
 - Validación cruzada estratificada de 5 particiones.
