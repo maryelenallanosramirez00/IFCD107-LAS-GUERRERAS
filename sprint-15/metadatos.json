@@ -1,0 +1,25 @@
+{
+  "modelo": "Regresión Logística",
+  "tarea": "clasificación de enfermedades en imágenes de hojas de tomate (10 clases) usando características extraídas con MobileNetV2",
+  "entrenado": "2026-12-03",
+  "semilla": 42,
+  "datos_hash": "55a91ce0f10aae8824b7e093b1d088cd446ba8a1a586ada432bb09879aeb7311",
+  "metrica": "F1 macro",
+  "valor_validacion": 0.9334,
+  "valor_cv": [
+    0.9257,
+    0.0061
+  ],
+  "valor_test": 0.927,
+  "variables": [
+    "características visuales extraídas con MobileNetV2 (1.280 dimensiones por imagen)"
+  ],
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "pytorch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu"
+  }
+}
