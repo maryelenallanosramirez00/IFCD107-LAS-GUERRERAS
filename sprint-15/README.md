@@ -1,291 +1,71 @@
 LÉAME · Sprint 15
-
 Seguimiento de experimentos y reproducibilidad
-
 Equipo: Las Guerreras
 Proyecto: AgroVisión IA
 Sprint: 15
-Sesión: Seguimiento de experimentos en clase
-
-1. Objetivo de la sesión
-
-Preparar un sistema de seguimiento de experimentos que permita registrar, comparar y reproducir los resultados de los distintos modelos de Machine Learning utilizados en AgroVisión IA.
-
-El objetivo del proyecto es clasificar enfermedades en imágenes de hojas de tomate mediante características visuales extraídas previamente con MobileNetV2.
-
-2. Actividades realizadas
-
-A1. Fijación de semillas
-
-Se utiliza la semilla 42 como referencia para facilitar la reproducibilidad de los experimentos.
-
-En el cuaderno se fijan las semillas de:
-
-random
-
-numpy
-
-También se utiliza np.random.seed(42) para controlar la generación de números aleatorios de NumPy.
-
-La semilla común permite reducir las diferencias entre ejecuciones, aunque no garantiza por sí sola que todos los procesos sean idénticos en cualquier entorno.
-
-A2. Ficha del entorno
-
-Se registran las versiones de las principales herramientas utilizadas:
-
-Herramienta
-
-Versión del cuaderno
-
-Python
-
-3.13.18
-
-NumPy
-
-2.4.6
-
-Pandas
-
-2.2.3
-
-Scikit-learn
-
-1.6.1
-
-Esta información permite identificar el entorno de ejecución y facilitar la reproducción de los experimentos.
-
-A3. Registro de experimentos
-
-Se prepara un registro en formato CSV para guardar cada experimento realizado por el equipo.
-
-Archivo generado: registro.csv
-
-El registro contiene 12 campos:
-
-id
-
-fecha
-
-responsable
-
-modelo
-
-hiperparametros
-
-datos_hash
-
-semilla
-
-metrica
-
-valor_cv
-
-desv_cv
-
-tiempo_s
-
-notas
-
-Se registran los modelos probados, sus hiperparámetros, la semilla utilizada, la huella de los datos, las métricas obtenidas y el tiempo de ejecución.
-
-La huella de los datos permite identificar el conjunto de características utilizado en los experimentos.
-
-A4. Preparación y comparación de modelos
-
-El proyecto AgroVisión IA utiliza imágenes de hojas de tomate del conjunto de datos PlantVillage.
-
-El conjunto de datos contiene:
-
-18.160 imágenes.
-
-10 clases.
-
-1.280 características visuales por imagen, extraídas mediante MobileNetV2.
-
-Se comparan los siguientes modelos:
-
-Línea base: DummyClassifier.
-
-Regresión Logística.
-
-Random Forest.
-
-SVM.
-
-MLPClassifier.
-
-La evaluación utiliza:
-
-Validación cruzada estratificada por grupos de 5 particiones (StratifiedGroupKFold).
-
-Métrica principal: F1 macro.
-
-Media y desviación estándar de los resultados.
-
-Tiempo de ejecución.
-
-Separación de las imágenes por leaf_id para evitar que imágenes de una misma hoja aparezcan a la vez en entrenamiento y validación.
-
-El conjunto de test se mantiene separado y no se utiliza para seleccionar el modelo candidato.
-
-3. Resultados de los experimentos de AgroVisión IA
-
-Los resultados obtenidos en la validación cruzada agrupada de cinco particiones son:
-
-Modelo
-
-F1 macro medio
-
-Desviación estándar
-
-Tiempo total
-
-Regresión Logística
-
-0,9257
-
-0,0061
-
-31,87 s
-
-Random Forest
-
-0,7441
-
-0,0068
-
-271,48 s
-
-SVM
-
-0,9064
-
-0,0066
-
-496,90 s
-
-MLPClassifier
-
-0,9243
-
-0,0055
-
-104,48 s
-
-Candidato provisional del proyecto: Regresión Logística.
-
-Se selecciona como candidato porque obtiene el mayor F1 macro medio en la validación cruzada agrupada y presenta un tiempo de ejecución inferior al de los demás modelos comparados.
-
-MLPClassifier obtiene un resultado muy próximo, por lo que la diferencia entre ambos debe interpretarse con prudencia.
-
-En la evaluación individual sobre validación, la Regresión Logística obtuvo un F1 macro de 0,9334.
-
-Después de seleccionar el candidato, se realizó una evaluación del conjunto de test, obteniendo:
-
-Accuracy: 0,9428.
-
-Precision macro: 0,9252.
-
-Recall macro: 0,9303.
-
-F1 macro: 0,9270.
-
-Esta evaluación se realizó una vez y el conjunto de test se mantuvo fuera de la selección de modelos.
-
-Nota sobre la línea base: el DummyClassifier obtuvo un F1 macro de 0,0442 en una partición anterior. Esta partición no coincide exactamente con la utilizada por los modelos basados en MobileNetV2, por lo que se considera una referencia y no una comparación perfectamente equivalente.
-
-4. Aplicación al proyecto AgroVisión IA
-
-Los conocimientos de esta sesión se han aplicado al proyecto mediante:
-
-Fijación de una semilla común para los experimentos: 42.
-
-Registro de cada modelo probado.
-
-Identificación de los hiperparámetros utilizados.
-
-Conservación de la huella de los datos.
-
-Comparación de modelos mediante la misma métrica principal: F1 macro.
-
-Uso de validación cruzada agrupada para comprobar la estabilidad de los resultados.
-
-Separación del conjunto de test para la evaluación final.
-
-Selección justificada de un modelo candidato.
-
-La Regresión Logística queda seleccionada como modelo candidato del proyecto, teniendo en cuenta su rendimiento, estabilidad y coste computacional.
-### 5. Organización de archivos
-
-Estructura propuesta para el repositorio:
-
-```text
-AgroVision-IA/
-│
-├── sprint-15/
-│   ├── README.md
-│   ├── 03_modelos.ipynb
-│   ├── metadatos.json
-│   └── experimentos/
-│       └── registro.csv
-│
-├── datos/
-│
-└── documentacion/
-
-El registro CSV y el archivo de metadatos deberán conservarse junto con los experimentos para poder consultar el historial de pruebas y conocer las condiciones de ejecución.
-
-6. Parte de responsabilidades
-
-El trabajo se realiza de forma colaborativa entre las integrantes de Las Guerreras: Montse, Cande, Marisol y Elena.
-
-Cada integrante documenta los experimentos realizados indicando:
-
-Modelo utilizado.
-
-Hiperparámetros.
-
-Semilla.
-
-Métricas obtenidas.
-
-Tiempo de ejecución.
-
-Huella de los datos.
-
-Observaciones y conclusiones.
-
-De esta forma, todas las pruebas quedan registradas y pueden consultarse para comparar los resultados del equipo.
-
-7. Checklist de la sesión
-
-Comprender la importancia de fijar semillas.
-
-Practicar la creación de la función fijar_semillas().
-
-Identificar las versiones del entorno.
-
-Practicar la creación de un registro CSV.
-
-Comprender el funcionamiento de la validación cruzada.
-
-Comparar modelos mediante F1 macro.
-
-Registrar los hiperparámetros y tiempos de ejecución.
-
-Aplicar validación cruzada agrupada mediante StratifiedGroupKFold.
-
-Mantener separado el conjunto de test.
-
-Seleccionar y justificar un modelo candidato.
-
+1. Objetivo
+Preparar un sistema de seguimiento de experimentos que permita registrar, comparar y reproducir los resultados de los modelos de Machine Learning utilizados en AgroVisión IA.
+
+El proyecto clasifica enfermedades en imágenes de hojas de tomate mediante características visuales extraídas previamente con MobileNetV2.
+2. Entorno de ejecución registrado
+Las versiones siguientes se han tomado de la salida guardada en la primera celda de configuración del cuaderno 03_modelos_sin_comprobaciones_repetidas.ipynb:
+Herramienta	Versión registrada
+Python	3.13.16
+NumPy	2.4.6
+Pandas	2.2.3
+Scikit-learn	1.6.1
+PyTorch	2.14.1+cu130
+Torchvision	0.29.1+cu130
+Dispositivo	CUDA
+
+
+La versión correcta para documentar esta ejecución es Python 3.13.16. La mención anterior a Python 3.13.18 no coincide con la salida real guardada en el cuaderno y se ha corregido aquí. Las versiones pueden cambiar en otra sesión de Colab; si se vuelve a ejecutar el proyecto en otro entorno, deben actualizarse a partir de la salida de la celda de configuración.
+3. Configuración y datos
+- Semilla utilizada: 42.
+- Dataset: PlantVillage.
+- Total: 18.160 imágenes y 10 clases.
+- Representación: 1.280 características por imagen, extraídas mediante MobileNetV2.
+- TRAIN: 11.612 imágenes.
+- VALIDACIÓN: 2.914 imágenes.
+- TEST: 3.634 imágenes.
+La comparación mediante validación cruzada se realiza uniendo TRAIN y VALIDACIÓN (14.526 imágenes) con StratifiedGroupKFold de cinco particiones. TEST queda fuera de esta comparación y se reserva para una única evaluación final.
+4. Resultados de validación cruzada agrupada
+Los siguientes tiempos son los que aparecen en las salidas guardadas de la celda de validación cruzada del cuaderno. Son tiempos totales para los cinco folds, no tiempos de un único ajuste:
+Modelo	F1 macro medio	Desviación estándar	Tiempo total (5 folds)
+Regresión Logística	0,9257	0,0061	32,87 s
+MLPClassifier	0,9244	0,0056	73,71 s
+SVM	0,9064	0,0066	369,45 s
+Random Forest	0,7441	0,0068	232,19 s
+
+
+La Regresión Logística obtuvo el mayor F1 macro medio y el menor tiempo total. MLPClassifier quedó muy cerca en F1 macro, con una diferencia de 0,0013. La elección de Regresión Logística considera también su menor coste computacional y su estructura más sencilla; la diferencia de rendimiento no se presenta como una superioridad concluyente.
+
+La salida del cuaderno confirma cero grupos compartidos entre entrenamiento y validación en cada uno de los cinco folds. Se mantiene la limitación de que una parte de las imágenes carece de correspondencia directa en leaf-map y utiliza identificadores alternativos fallback_; esta circunstancia debe tenerse en cuenta al interpretar la garantía de separación por hoja física.
+5. Evaluación final en TEST
+Después de seleccionar el candidato, se ajustó Regresión Logística con TRAIN + VALIDACIÓN y se evaluó una sola vez con TEST:
+Métrica	Resultado
+Accuracy	0,9428
+Precision macro	0,9252
+Recall macro	0,9303
+F1 macro	0,9270
+Tiempo de ajuste final	5,61 s
+
+
+El tiempo de 5,61 segundos corresponde al ajuste final con TRAIN + VALIDACIÓN. No es el tiempo de la validación cruzada ni el tiempo de predicción.
+6. Archivos y entregables
+En sprint-15/ deben conservarse, con estos nombres:
+- 03_modelos.ipynb — cuaderno de experimentos ejecutado.
+- registro.csv — historial de experimentos.
+- justificacion_candidato.md — comparación y justificación del modelo.
+- modelo_candidato.joblib — modelo serializado final.
+- metadatos.json — configuración, versiones y métricas.
+- explicacion_modelo.png — explicación visual mediante sensibilidad por oclusión.
+- importancia_caracteristicas.csv — tabla complementaria de importancia por permutación.
+7. Explicabilidad
+La importancia por permutación se conserva como análisis complementario de las 1.280 dimensiones extraídas por MobileNetV2. No debe confundirse con una explicación espacial sobre la fotografía.
+
+explicacion_modelo.png corresponde al análisis de sensibilidad por oclusión sobre seis imágenes de VALIDACIÓN: tres aciertos y tres errores. La figura muestra cómo cambia la confianza de la clase predicha al ocultar regiones de la imagen. No es una segmentación de lesiones ni demuestra causalidad.
 8. Conclusión
+En este Sprint se compararon los modelos mediante validación cruzada agrupada, manteniendo TEST reservado para la evaluación final. La Regresión Logística obtuvo el mayor F1 macro medio (0,9257) y el menor tiempo total de validación cruzada (32,87 segundos). Tras seleccionarla, alcanzó un F1 macro de 0,9270 en TEST, evaluado una sola vez.
 
-En este Sprint hemos aprendido que no basta con entrenar varios modelos y elegir el que obtenga una métrica más alta. Es necesario registrar cada experimento, controlar las condiciones de ejecución y comprobar que los resultados pueden reproducirse.
-
-En AgroVisión IA hemos aplicado estos conocimientos a la clasificación de enfermedades en hojas de tomate, comparando diferentes modelos mediante validación cruzada agrupada.
-
-Los resultados muestran que la Regresión Logística es el candidato más adecuado entre los modelos evaluados, al conseguir el mayor F1 macro medio y requerir menos tiempo de ejecución que las alternativas comparadas.
-
-El seguimiento de experimentos y la conservación de los metadatos permiten mantener la trazabilidad del trabajo realizado por Las Guerreras y facilitan futuras comprobaciones y mejoras del proyecto.
+La documentación de las versiones y los tiempos se ha alineado con las salidas guardadas del cuaderno de referencia. Para reproducir los resultados, debe utilizarse el mismo conjunto de datos, la misma semilla y las mismas particiones; cualquier nueva ejecución debe registrar las versiones y tiempos que realmente produzca.
