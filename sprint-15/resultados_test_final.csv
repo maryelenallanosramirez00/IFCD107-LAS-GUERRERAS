@@ -1,0 +1,2 @@
+Modelo,Accuracy,Precision macro,Recall macro,F1 macro,Tiempo entrenamiento (s)
+Regresión Logística,0.9427627958172813,0.9251773937659067,0.9303041239562665,0.9270275422142887,4.779494524002075
