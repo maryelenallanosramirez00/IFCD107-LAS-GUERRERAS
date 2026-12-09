@@ -1,0 +1,29 @@
+{
+    "proyecto": "AgroVisión IA",
+    "equipo": "Las Guerreras",
+    "fecha_generacion": "2026-12-09T08:58:39+00:00",
+    "entorno": {
+        "python": "3.13.16",
+        "sistema_operativo": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1"
+    },
+    "configuracion": {
+        "semilla": 42,
+        "uso_npz_existente": true,
+        "modelo_seleccionado": "Regresión Logística",
+        "archivo_modelo": "agrovision_modelo_final.joblib"
+    },
+    "datos": {
+        "muestras_train": 11612,
+        "muestras_validacion": 2914,
+        "muestras_test": 3634,
+        "caracteristicas": 1280,
+        "numero_clases": 10
+    },
+    "registro": {
+        "numero_experimentos": 12,
+        "archivo": "registro.csv"
+    }
+}
