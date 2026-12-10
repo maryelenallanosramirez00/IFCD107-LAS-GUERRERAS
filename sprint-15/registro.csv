@@ -1,0 +1,13 @@
+experimento,modelo,accuracy,precision_macro,recall_macro,f1_macro,tiempo_segundos,tiempo_estado,detalle
+Validación cruzada,Baseline (clase mayoritaria),0.29306206375835525,0.02930620637583552,0.1,0.04532813597140184,0.200836181640625,Medido,Modelo de referencia: clase mayoritaria
+Validación individual,Regresión Logística,0.9461221688400824,0.9363908887725078,0.9316021190125744,0.9334471178290895,12.824818134307861,Medido,Evaluación sobre el conjunto de validación
+Validación individual,Random Forest,0.8442004118050789,0.8691124770692085,0.737765217573607,0.7537474730207577,55.477128744125366,Medido,Evaluación sobre el conjunto de validación
+Validación individual,SVM,0.9330816746739876,0.9287921259332098,0.909023519561033,0.9149562263857218,62.956974029541016,Medido,Evaluación sobre el conjunto de validación
+Validación individual,MLPClassifier,0.9426904598490048,0.9332822839418107,0.9256895118267019,0.9286942850958623,25.41523051261902,Medido,Evaluación sobre el conjunto de validación
+Validación cruzada por grupos,Regresión Logística,0.9417569732943398,0.9283630431966717,0.924028158747676,0.9257192858804814,33.14694166183472,Medido,Media de cinco particiones estratificadas por grupos
+Validación cruzada por grupos,MLPClassifier,0.9416198866907857,0.9278371070262954,0.9217746942988725,0.9242661924862909,105.35736179351807,Medido,Media de cinco particiones estratificadas por grupos
+Validación cruzada por grupos,SVM,0.9266742423660663,0.9202334369760798,0.8992297913801901,0.9063568054218534,443.78356289863586,Medido,Media de cinco particiones estratificadas por grupos
+Validación cruzada por grupos,Random Forest,0.8391108838180152,0.8593911947136021,0.7280197417782732,0.7440974841999806,258.6804666519165,Medido,Media de cinco particiones estratificadas por grupos
+Control de fuga,Regresión Logística sin fuga,0.9461221688400824,0.9363908887725078,0.9316021190125744,0.9334471178290895,,No medido,Resultado de control sin variable artificial
+Simulación de fuga,Regresión Logística con fuga,0.9526424159231297,0.9427056822442161,0.9391051987604311,0.940252304916692,,No medido,Prueba diagnóstica no válida para seleccionar modelos
+Evaluación final,Regresión Logística,0.9427627958172813,0.9251773937659067,0.9303041239562665,0.9270275422142887,6.580951929092407,Medido,Evaluación final del modelo seleccionado sobre TEST
