@@ -1,3 +1,20 @@
-# Añade aquí las bibliotecas que uses, una por línea. Ejemplo:
-# pandas
-# scikit-learn
+# AgroVision IA - dependencias del flujo principal de entrenamiento y evaluacion
+# Versiones extraidas de la salida de comprobacion del cuaderno 03_modelos.ipynb.
+# Entorno de referencia del cuaderno: Python 3.13.x.
+
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+Pillow==13.0.0
+joblib==1.6.0
+huggingface-hub==1.33.0
+tqdm==4.67.3
+
+# PyTorch y Torchvision son dependencias opcionales para regenerar caracteristicas
+# desde imagenes y ejecutar el analisis de oclusion.
+# Instalar la variante CPU/GPU adecuada desde:
+# https://pytorch.org/get-started/locally/
+#
+# En el demostrador de Sprint 16 se utiliza un entorno independiente:
+# sprint-16/demostrador/requirements.txt
