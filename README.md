@@ -1,39 +1,191 @@
-# 🏢 Nombre de la consultora
+# 🏢 AgroVisión IA · Las Guerreras
+Proyecto final del curso IFCD107 – Especialista en Inteligencia Artificial.
+Equipo: Las Guerreras · Cliente de referencia del reto: TurisData Canarias.
 
-> Repositorio del equipo · Curso IFCD107 Especialista en Inteligencia Artificial · Cliente: TurisData Canarias
+1. Descripción del proyecto
+AgroVisión IA es un proyecto de inteligencia artificial cuyo objetivo es clasificar imágenes de hojas de tomate en diez categorías: una clase de hoja sana y nueve categorías relacionadas con enfermedades.
 
-## Equipo
+El sistema utiliza características visuales extraídas previamente mediante MobileNetV2 y un modelo de clasificación basado en Regresión Logística.
 
-| Persona | Usuario de GitHub | Rol en el sprint actual |
+El proyecto incluye el proceso de preparación de datos, comparación y selección de modelos, evaluación, análisis de errores, documentación técnica y un demostrador interactivo desarrollado con Streamlit.
 
-|Marisol Monroy|
+Su finalidad es ofrecer una orientación inicial sobre la posible categoría de una hoja. No constituye un diagnóstico fitosanitario definitivo ni sustituye la valoración de personal técnico especializado.
 
-|Mary Elena Llanos Ramírez|Scrum Master|
+2. Equipo de trabajo
+Integrante	Participación
+Montse	Desarrollo y entrenamiento de modelos.
+Cande	Desarrollo y entrenamiento de modelos.
+Marisol	Desarrollo y entrenamiento de modelos.
+Elena	Desarrollo y entrenamiento de modelos.
+El trabajo se ha desarrollado de forma colaborativa, compartiendo las tareas de preparación de datos, experimentación, comparación de resultados, evaluación y documentación.
 
-|Cande Pérez Mesa |
+Scrum Master: Mary Elena Llanos Ramírez.
 
-|Montse Salazar Hernández |
+3. Datos utilizados
+El proyecto trabaja con un conjunto de 18.160 imágenes de hojas de tomate, distribuidas en diez clases.
 
+Partición	Número de imágenes
+Entrenamiento	11.612
+Validación	2.914
+Test	3.634
+Total	18.160
+Las imágenes se representan mediante vectores de 1.280 características extraídas con MobileNetV2.
 
+La fuente de datos utilizada es PlantVillage. La documentación del proyecto recoge una licencia declarada CC BY-SA 3.0, cuya atribución y condiciones deben respetarse al reutilizar o redistribuir los datos.
 
-## Cómo está organizado
+4. Modelo seleccionado y resultados
+Tras comparar distintos algoritmos de clasificación, se seleccionó una canalización de procesamiento formada por:
 
-- `sprint-01/` … `sprint-17/`: **el entregable de cada sprint** (cada carpeta tiene su `README.md`).
-- `data/`: datos con licencia y sin datos personales.
-- `notebooks/` y `src/`: trabajo compartido y código reutilizable.
-- `docs/`: ficha de proyecto y memoria técnica (sprints 14–17).
+StandardScaler: normalización de las características.
+LogisticRegression: clasificación multiclase.
+La implementación utiliza scikit-learn 1.6.1.
 
-## Entregas
+Resultados de evaluación en TEST
+Métrica	Resultado
+Accuracy	0,9428
+Precisión macro	0,9252
+Recall macro	0,9303
+F1 macro	0,9270
+ROC-AUC macro OvR	0,9969
+El conjunto de test contiene 3.634 imágenes. En la evaluación documentada se obtuvieron 3.426 aciertos y 208 errores.
 
-| Sprint | Entregable | Estado |
-|---|---|---|
-| 1 | Auditoría de oportunidades de IA | ⬜ |
-| 2 | ¿Nos fiamos de este informe? | ⬜ |
-| 3 | Primer modelo en producción | ⬜ |
+La clase Early blight presentó las mayores dificultades de clasificación, por lo que requiere especial atención al interpretar los resultados.
 
-*(Añade una fila por sprint.)*
+Estos resultados corresponden al conjunto de datos evaluado y no garantizan el mismo rendimiento con fotografías tomadas en explotaciones agrícolas o en condiciones reales de campo.
 
-## Reglas del equipo
+5. Estructura del repositorio
+El repositorio se organiza por sprints y contiene los recursos comunes del proyecto.
 
-- Todos hacemos *commits*: tiene que aparecer cada integrante en el historial.
-- **Nunca** subimos claves, contraseñas ni datos personales.
+IFCD107-LAS-GUERRERAS/
+│
+├── data/
+├── docs/
+├── notebooks/
+├── src/
+│
+├── sprint-01/
+├── sprint-02/
+├── ...
+├── sprint-14/
+├── sprint-15/
+├── sprint-16/
+└── sprint-17/
+Entregables principales de Sprint 16
+sprint-16/
+│
+├── README.md
+│
+├── demostrador/
+│   ├── app.py
+│   ├── logica.py
+│   ├── comprobar_entorno.py
+│   ├── probar_a_mano.py
+│   ├── requirements.txt
+│   ├── modelo/
+│   ├── tests/
+│   └── pruebas_manual/
+│
+└── docs/
+    ├── Memoria_tecnica.pdf
+    ├── model_card.md
+    └── riesgos_eticos.md
+Los cuadernos de entrenamiento y evaluación, los datos, los modelos y los documentos adicionales se encuentran en las carpetas correspondientes del repositorio.
+
+6. Cómo reproducir el proyecto
+6.1. Cuadernos de entrenamiento y evaluación
+Para reproducir el trabajo de modelado:
+
+Descargar o clonar el repositorio.
+Abrir Google Colab.
+Cargar los cuadernos correspondientes de Sprint 15 y Sprint 16.
+Comprobar que están disponibles los archivos de características y los artefactos del modelo indicados en cada cuaderno.
+Instalar las dependencias necesarias.
+Ejecutar las celdas de arriba abajo, respetando el orden de ejecución.
+El cuaderno de entrenamiento permite comparar y seleccionar modelos. El cuaderno de evaluación analiza el modelo seleccionado y sus resultados.
+
+La reproducción depende de disponer de los archivos de datos y características generados en las etapas anteriores.
+
+6.2. Demostrador interactivo
+El demostrador se encuentra en:
+
+sprint-16/demostrador/
+
+Requisitos del entorno:
+
+Python 3.11.x.
+Dependencias especificadas en requirements.txt.
+Modelo final y metadatos incluidos en la carpeta modelo/.
+Instalación en Windows con uv:
+
+Abrir PowerShell dentro de la carpeta sprint-16/demostrador y ejecutar:
+
+uv venv .venv --python 3.11.15
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+Comprobación del entorno:
+
+.\.venv\Scripts\python.exe comprobar_entorno.py
+Ejecución de las pruebas:
+
+.\.venv\Scripts\python.exe -m pytest -q
+Lanzamiento de la aplicación:
+
+.\.venv\Scripts\python.exe -m streamlit run app.py
+Streamlit abrirá el demostrador en el navegador.
+
+7. Demostrador AgroVisión IA
+La aplicación permite:
+
+Cargar una imagen de una hoja de tomate.
+Validar el archivo seleccionado.
+Procesar la imagen y obtener una predicción.
+Consultar las probabilidades de las diez clases.
+Visualizar gráficamente los resultados.
+Consultar avisos sobre incertidumbre y limitaciones.
+La aplicación incorpora validaciones para entradas incorrectas y archivos vacíos.
+
+8. IA responsable, riesgos y limitaciones
+AgroVisión IA es un sistema experimental de clasificación de imágenes vegetales.
+
+Se deben tener presentes las siguientes limitaciones:
+
+El modelo solo contempla las diez clases utilizadas durante el entrenamiento.
+No se ha demostrado su generalización a fotografías reales de campo.
+Las condiciones de iluminación, fondo, cámara y calidad de imagen pueden afectar a las predicciones.
+Early blight presenta un rendimiento inferior al de otras clases.
+No se ha validado una calibración probabilística ni un umbral de abstención.
+No debe utilizarse para establecer diagnósticos definitivos ni prescribir tratamientos.
+La predicción debe interpretarse como una orientación inicial y debe ser revisada por una persona con conocimientos agronómicos antes de tomar decisiones.
+
+La documentación de riesgos éticos y la Model Card recogen el uso previsto, las limitaciones, los riesgos y las medidas de supervisión humana.
+
+9. Tecnologías utilizadas
+Python.
+Google Colab.
+NumPy.
+Pandas.
+PyTorch.
+Torchvision.
+MobileNetV2.
+Scikit-learn.
+Joblib.
+Streamlit.
+Pytest.
+Git y GitHub.
+10. Licencias y fuentes
+Los datos de referencia proceden de PlantVillage. La documentación del proyecto recoge la licencia CC BY-SA 3.0 declarada para el conjunto consultado. Deben conservarse la atribución y las condiciones de reutilización correspondientes.
+
+No consta una licencia independiente explícita para el código y el modelo del repositorio.
+
+11. Documentación del proyecto
+Los documentos principales de la entrega incluyen:
+
+Memoria técnica.
+Model Card del modelo seleccionado.
+Registro de riesgos éticos.
+Cuadernos de entrenamiento y evaluación.
+Demostrador interactivo.
+Pruebas automatizadas y manuales.
+12. Repositorio
+Las Guerreras – IFCD107
+
+https://github.com/maryelenallanosramirez00/IFCD107-LAS-GUERRERAS
