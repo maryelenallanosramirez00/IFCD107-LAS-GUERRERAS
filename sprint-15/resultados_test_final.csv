@@ -1,0 +1,2 @@
+modelo,accuracy,precision_macro,recall_macro,f1_macro,tiempo_entrenamiento_segundos
+Regresión Logística,0.9427627958172813,0.9251773937659067,0.9303041239562665,0.9270275422142887,6.580951929092407
