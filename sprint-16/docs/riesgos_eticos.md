@@ -11,7 +11,7 @@
 ## Parte A · Checklist ético (versión proyecto final)
 Estado: **✔** cumplido con evidencia · **◐** parcial · **✘** no cumplido · **n/a** no aplica (justificar).
 
-### A1. Propósito y proporcionalidad
+### A1. Propósito y proporcionalidad.
 | Pregunta | S1 | S14 | S15 | S16 | Evidencia |
 |---|---|---|---|---|---|
 | ¿Qué problema resolvemos y para quién? ¿Es necesario usar IA o basta una regla simple? | — | ✔ Ficha del proyecto: clasificación orientativa de hojas de tomate para agricultores y técnicos; se prevé comparar con un baseline. | ◐ Se concreta el clasificador de diez clases; la selección de IA se apoya en características visuales MobileNetV2. No consta comparación formal con una regla simple. | ◐ Clasificación orientativa de diez clases de hojas de tomate a partir de fotografías. El usuario destinatario concreto/cliente no está identificado en la documentación recuperada. La clasificación visual requiere extraer patrones de imagen; no se ha comparado formalmente con una regla simple. | Ficha del proyecto; memoria técnica; conjunto PlantVillage |
