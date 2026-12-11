@@ -1,6 +1,6 @@
 # AgroVision IA - dependencias del flujo principal de entrenamiento y evaluacion
 # Versiones extraidas de la salida de comprobacion del cuaderno 03_modelos.ipynb.
-# Entorno de referencia del cuaderno: Python 3.13.x.
+# Entorno de referencia del proyecto: Python 3.11.15.
 
 numpy==2.4.6
 pandas==2.2.3
