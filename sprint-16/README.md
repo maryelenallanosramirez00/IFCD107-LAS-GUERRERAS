@@ -154,3 +154,21 @@ Puedes ver el funcionamiento del demostrador AgroVisión IA en el siguiente enla
 
 [Ver vídeo de demostración](https://drive.google.com/file/d/1xqIx0ZZXjnj0vfSwjlglQhks_Py41dlY/view)
 
+## 6. Revisión con la rúbrica
+
+La revisión del proyecto se ha realizado teniendo en cuenta los criterios de corrección técnica, reproducibilidad, análisis y comunicación al cliente e IA responsable.
+
+| Criterio | Evidencias y comprobaciones |
+|---|---|
+| **Corrección técnica** | Se ha desarrollado un clasificador basado en características extraídas mediante MobileNetV2 y Regresión Logística. La evaluación final sobre TEST obtuvo un accuracy del 94,28 % y un F1 macro del 92,70 %. |
+| **Reproducibilidad** | Se han documentado las versiones de las herramientas, las dependencias, la estructura del demostrador y las instrucciones de ejecución. Las pruebas automatizadas se ejecutaron con `pytest -q`, obteniendo 21 pruebas superadas. |
+| **Análisis y comunicación al cliente** | Se han presentado las métricas de evaluación, el análisis de errores y las limitaciones del modelo, prestando especial atención a la clasificación de la clase Early blight. |
+| **IA responsable** | Se han documentado los riesgos, las limitaciones y el uso previsto del sistema. Se indica que las predicciones son orientativas y que no sustituyen la revisión de una persona experta. |
+
+### Comprobación del demostrador
+
+Se comprobó el funcionamiento del demostrador en el equipo utilizado durante las sesiones de clase. La aplicación se ejecutó correctamente, permitió introducir imágenes y mostró las predicciones del modelo.
+
+Las pruebas automatizadas finalizaron con 21 pruebas superadas.
+
+La comprobación se realizó en el entorno disponible durante las sesiones de trabajo; no se presenta como una prueba independiente en otro ordenador.
