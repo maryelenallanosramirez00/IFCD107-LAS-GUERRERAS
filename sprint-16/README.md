@@ -148,3 +148,10 @@ Los archivos de datos, características extraídas, modelos y resultados registr
 El archivo `caracteristicas_agrovision.npz` contiene las características extraídas mediante MobileNetV2. El modelo candidato y los archivos de resultados se utilizan en la fase de evaluación del Sprint 16.
 
 La documentación de las versiones, los parámetros, los resultados y los procedimientos de evaluación permite dejar constancia del proceso seguido y facilita futuras revisiones del proyecto.
+
+### Vídeo de demostración
+
+Puedes ver el funcionamiento del demostrador AgroVisión IA en el siguiente enlace:
+
+[Ver vídeo de demostración](https://drive.google.com/file/d/1xqIx0ZZXjnj0vfSwjlglQhks_Py41dlY/view)
+
