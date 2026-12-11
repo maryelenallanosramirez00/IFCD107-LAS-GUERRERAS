@@ -1,0 +1,108 @@
+{
+  "proyecto": "AgroVisión IA",
+  "equipo": "Las Guerreras",
+  "fecha_generacion": "2026-12-09T01:32:58+00:00",
+  "entorno": {
+    "python": "3.13.18",
+    "sistema_operativo": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1"
+  },
+  "configuracion": {
+    "semilla": 42,
+    "uso_npz_existente": true,
+    "modelo_seleccionado": "Regresión Logística",
+    "archivo_modelo": "agrovision_modelo_final.joblib"
+  },
+  "datos": {
+    "muestras_train": 11612,
+    "muestras_validacion": 2914,
+    "muestras_test": 3634,
+    "caracteristicas": 1280,
+    "numero_clases": 10
+  },
+  "registro": {
+    "numero_experimentos": 12,
+    "archivo": "registro.csv"
+  },
+  "clases": [
+    {
+      "codigo": 0,
+      "nombre_original": "Tomato___Bacterial_spot",
+      "nombre_mostrado": "Mancha bacteriana"
+    },
+    {
+      "codigo": 1,
+      "nombre_original": "Tomato___Early_blight",
+      "nombre_mostrado": "Tizón temprano"
+    },
+    {
+      "codigo": 2,
+      "nombre_original": "Tomato___Late_blight",
+      "nombre_mostrado": "Tizón tardío"
+    },
+    {
+      "codigo": 3,
+      "nombre_original": "Tomato___Leaf_Mold",
+      "nombre_mostrado": "Moho de la hoja"
+    },
+    {
+      "codigo": 4,
+      "nombre_original": "Tomato___Septoria_leaf_spot",
+      "nombre_mostrado": "Mancha foliar por Septoria"
+    },
+    {
+      "codigo": 5,
+      "nombre_original": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "nombre_mostrado": "Araña roja de dos puntos"
+    },
+    {
+      "codigo": 6,
+      "nombre_original": "Tomato___Target_Spot",
+      "nombre_mostrado": "Mancha diana"
+    },
+    {
+      "codigo": 7,
+      "nombre_original": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "nombre_mostrado": "Virus del rizado amarillo de la hoja del tomate"
+    },
+    {
+      "codigo": 8,
+      "nombre_original": "Tomato___Tomato_mosaic_virus",
+      "nombre_mostrado": "Virus del mosaico del tomate"
+    },
+    {
+      "codigo": 9,
+      "nombre_original": "Tomato___healthy",
+      "nombre_mostrado": "Hoja sana"
+    }
+  ],
+  "extraccion_caracteristicas": {
+    "arquitectura": "MobileNetV2",
+    "pesos": "MobileNet_V2_Weights.DEFAULT",
+    "transformacion": "PESOS.transforms()",
+    "salida": "modelo_base.features(tensor)",
+    "pooling": "torch.nn.functional.adaptive_avg_pool2d(salida, (1, 1))",
+    "aplanado": "torch.flatten(salida, 1)",
+    "dimensiones": 1280,
+    "fuente": "Procedimiento comprobado en el cuaderno 03_modelos.ipynb"
+  },
+  "modelo": {
+    "tipo": "Pipeline de scikit-learn",
+    "pasos": [
+      "StandardScaler",
+      "LogisticRegression"
+    ],
+    "parametros_regresion_logistica": {
+      "C": 1.0,
+      "max_iter": 2000,
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "random_state": 42
+    },
+    "version_scikit_learn_guardado": "1.6.1"
+  },
+  "auc_test": 0.9969,
+  "limitaciones": "Entrenado con 11.612 imágenes de entrenamiento y 2.914 de validación; evaluado con 3.634 imágenes de prueba de hojas de tomate, representadas mediante 1.280 características extraídas con MobileNetV2 DEFAULT. Clasifica únicamente entre diez clases conocidas. Tras la mitigación del Sprint 16, el recall más bajo fue Tizón temprano (Early blight: 0,7488); también se observaron dificultades en Mancha diana y Septoria. No se pudo evaluar el rendimiento por iluminación, fondo, dispositivo o procedencia porque esos metadatos no están disponibles. Una imagen rara, de otra especie, de una enfermedad no incluida o distinta de las imágenes de entrenamiento queda fuera del conocimiento del modelo. Las probabilidades y niveles de confianza son orientativos, no están acreditados como calibración clínica. No usar para diagnóstico definitivo, prescribir tratamientos ni sustituir a una persona especialista en agronomía."
+}\n

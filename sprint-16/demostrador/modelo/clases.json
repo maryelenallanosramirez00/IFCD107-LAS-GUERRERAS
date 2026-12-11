@@ -1,0 +1,52 @@
+[
+  {
+    "codigo": 0,
+    "clase_original": "Tomato___Bacterial_spot",
+    "nombre": "Mancha bacteriana"
+  },
+  {
+    "codigo": 1,
+    "clase_original": "Tomato___Early_blight",
+    "nombre": "Tizón temprano"
+  },
+  {
+    "codigo": 2,
+    "clase_original": "Tomato___Late_blight",
+    "nombre": "Tizón tardío"
+  },
+  {
+    "codigo": 3,
+    "clase_original": "Tomato___Leaf_Mold",
+    "nombre": "Moho de la hoja"
+  },
+  {
+    "codigo": 4,
+    "clase_original": "Tomato___Septoria_leaf_spot",
+    "nombre": "Mancha foliar por Septoria"
+  },
+  {
+    "codigo": 5,
+    "clase_original": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "nombre": "Araña roja de dos puntos"
+  },
+  {
+    "codigo": 6,
+    "clase_original": "Tomato___Target_Spot",
+    "nombre": "Mancha diana"
+  },
+  {
+    "codigo": 7,
+    "clase_original": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "nombre": "Virus del rizado amarillo de la hoja del tomate"
+  },
+  {
+    "codigo": 8,
+    "clase_original": "Tomato___Tomato_mosaic_virus",
+    "nombre": "Virus del mosaico del tomate"
+  },
+  {
+    "codigo": 9,
+    "clase_original": "Tomato___healthy",
+    "nombre": "Hoja sana"
+  }
+]

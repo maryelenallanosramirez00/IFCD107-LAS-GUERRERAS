@@ -1,0 +1,1 @@
+Carpeta para las tres fotografías reales de hojas de tomate. Añade hoja_1.jpg, hoja_2.jpg y hoja_3.jpg antes de ejecutar python probar_a_mano.py. No se incluyen imágenes sintéticas presentadas como fotografías reales.
