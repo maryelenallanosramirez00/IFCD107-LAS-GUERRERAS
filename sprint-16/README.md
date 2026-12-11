@@ -78,17 +78,22 @@ Dentro de `sprint-16/docs/` se encuentran los siguientes documentos:
 
 El README del Sprint 16 recoge también la organización y la información necesaria para comprender la memoria técnica.
 
-### Demostrador
-
-Dentro de `sprint-16/demostrador/` se incluye la aplicación que permite probar el sistema AgroVisión IA.
-
 Los archivos principales son:
 
 - `app.py`: aplicación del demostrador.
 - `logica.py`: funciones y lógica de clasificación.
-- `test_logica.py`: pruebas de la lógica del demostrador.
+- `modelo/`: modelo entrenado, clases y metadatos.
+- `tests/`: pruebas automatizadas del demostrador.
+- `pruebas_manual/`: documentación de las pruebas manuales.
 - `requirements.txt`: dependencias necesarias.
-- `Desmostrador_AgroVision.zip`: paquete del demostrador.
+
+Para ejecutar el demostrador:
+
+1. Acceder a la carpeta `sprint-16/demostrador/`.
+2. Instalar las dependencias con `pip install -r requirements.txt`.
+3. Ejecutar la aplicación con:
+
+   `streamlit run app.py`
 
 ## 3. Reparto de tareas
 
