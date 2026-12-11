@@ -134,7 +134,7 @@ El desarrollo y la ejecución de los cuadernos se han realizado en Google Colab.
 
 Las principales tecnologías y bibliotecas utilizadas son:
 
-- Python 3.13.18.
+- Python 3.11.15.
 - NumPy 2.4.6.
 - Pandas 2.2.3.
 - Scikit-learn 1.6.1.
