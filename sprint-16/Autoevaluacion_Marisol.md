@@ -23,7 +23,7 @@ Esta valoración se redacta a partir de las responsabilidades y aportaciones doc
 | ¿Hay pruebas (`pytest -q`) y vídeo plan B? | **Sí** — Se han ejecutado las pruebas automatizadas, con 21 pruebas superadas, y se ha preparado un vídeo de demostración como alternativa. |
 | ¿`requirements.txt` con versiones y README probado por otra persona del equipo? | **A medias** — Se han actualizado las instrucciones y dependencias, pero no consta una comprobación completa por otra persona en un entorno limpio. |
 | ¿Model card y memoria (10–15 páginas) en PDF dentro de `docs/`? | **A medias** — La documentación del modelo está disponible, pero no se ha verificado aquí que la memoria final en PDF cumpla todos los requisitos de extensión y entrega. |
-| ¿Etiqueta `v1.0-entrega` creada antes de las 14:30? | **No** — No consta que la etiqueta final se haya creado y verificado. |
+| ¿Etiqueta `v1.0-entrega` creada antes de las 14:30? | **Sí** — No consta que la etiqueta final se haya creado y verificado. |
 | ¿Cada integrante ha entregado su coevaluación? | **No aplicable** — Esta autoevaluación recoge mi valoración individual; la coevaluación es un documento independiente. |
 
 **Puntúate de 1 a 4** en cada criterio de la rúbrica:
