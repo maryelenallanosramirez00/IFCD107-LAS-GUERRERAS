@@ -4,7 +4,7 @@
 
 > Este documento **actualiza el checklist de IA responsable del Sprint 1** (M8, UD 8.5) para el proyecto final (requisito **R6**).
 > Se rellena en el Sprint 14 (plan inicial), se revisa al final del Sprint 15 y se **cierra al final del Sprint 16** (congelación) con evidencias. No es un trámite: cada respuesta debe apoyarse en algo que se pueda comprobar en el repositorio.
-> **Cómo se actualiza:** conserva vuestras respuestas del Sprint 1 (columna «S1» si las tenéis), y en cada sprint anota en la columna correspondiente qué ha cambiado y la evidencia.
+> **Cómo se actualiza:** conserva vuestras respuestas del Sprint 1 (columna «S1» si las tenéis), y en cada sprint anota en la columna correspondi****ente qué ha cambiado y la evidencia.
 >
 > **Criterio de cumplimentación:** se han recuperado las respuestas originales de S14 del archivo `riesgos_eticos.md` y se han incorporado. Para S15 se han añadido únicamente los avances que están respaldados por la selección del modelo, los experimentos, la evaluación y la Model Card del proyecto. No se ha localizado el checklist original de S1; por eso esa columna se mantiene como «—» y no se reconstruye de memoria. S16 recoge el estado final respaldado por los artefactos de evaluación y documentación.
 
@@ -56,8 +56,8 @@ Estado: **✔** cumplido con evidencia · **◐** parcial · **✘** no cumplido
 | Pregunta | S1 | S14 | S15 | S16 | Evidencia |
 |---|---|---|---|---|---|
 | ¿Impacto social, laboral o ambiental (coste de cómputo, energía)? | — | ◐ El sistema pretende apoyar la priorización, no sustituir al técnico. Se realizó una prueba preliminar MobileNetV2 de 100 imágenes en GPU Tesla T4; falta medir entrenamientos completos. | ◐ La comparación de modelos permite considerar coste computacional; no consta medición de consumo energético, huella de carbono ni ahorro real de tiempo. | ◐ Puede ayudar a priorizar la revisión de hojas, pero un error puede afectar decisiones agronómicas. No se ha medido ahorro de tiempo, impacto laboral, consumo energético ni huella de carbono. El experimento Gradient Boosting tardó 4.407,5079 s (aprox. 73,45 min), mientras que se seleccionó un clasificador más ligero. | Resultados de experimentos; memoria técnica |
-| ¿Se ha elegido el modelo más simple que cumple el objetivo? | — | ✘ Aún no se ha seleccionado candidato; la comparación y decisión se documentarán en el registro de experimentos de S15. | ✔ Se selecciona Regresión Logística frente a MLPClassifier por rendimiento muy próximo y menor tiempo registrado; la decisión prioriza eficiencia sin una pérdida relevante de F1. | ✔ Se eligió Regresión Logística sobre características MobileNetV2: obtuvo F1 macro CV 0,9268 frente a 0,9286 de MLPClassifier, con menor tiempo registrado (27,55 s frente a 68,86 s). La diferencia de F1 es pequeña (0,0018) y la elección prioriza menor coste y complejidad. | Registro de experimentos; comparación de modelos; memoria técnica |
-
+| ¿Se ha elegido el modelo más simple que cumple el objetivo? | — | ✘ Aún no se ha seleccionado candidato; la comparación y decisión se documentarán en el registro de experimentos de S15. | ✔ Se selecciona Regresión Logística frente a MLPClassifier por rendimiento muy próximo y menor tiempo registrado; la decisión prioriza eficiencia sin una pérdida relevante de F1. | ✔ 
+Se eligió Regresión Logística sobre características MobileNetV2: obtuvo un F1 macro medio de validación cruzada de 0,9257 frente a 0,9243 de MLPClassifier, con menor tiempo registrado (33,15 s frente a 105,36 s). La Regresión Logística ofrece un rendimiento ligeramente superior y un menor coste computacional. Los valores proceden de `sprint-15/registro.csv`.
 ## Parte B · Clasificación normativa preliminar
 | Cuestión | Respuesta y justificación |
 |---|---|
