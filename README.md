@@ -112,7 +112,7 @@ sprint-16/demostrador/
 
 Requisitos del entorno:
 
-Python 3.11.x.
+Python 3.11.15.
 Dependencias especificadas en requirements.txt.
 Modelo final y metadatos incluidos en la carpeta modelo/.
 Instalación en Windows con uv:
