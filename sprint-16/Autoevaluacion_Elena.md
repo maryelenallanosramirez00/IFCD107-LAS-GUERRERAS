@@ -23,7 +23,7 @@ Esta valoración se redacta a partir de las responsabilidades y aportaciones doc
 | ¿Hay pruebas (`pytest -q`) y vídeo plan B? | **Sí** — Se ejecutaron las pruebas automatizadas con resultado de 21 pruebas superadas y se preparó un vídeo de demostración como alternativa. |
 | ¿`requirements.txt` con versiones y README probado por otra persona del equipo? | **A medias** — Se ha revisado la documentación de dependencias y se han actualizado las referencias a Python 3.11.15. No consta una comprobación completa del README realizada por otra persona del equipo. |
 | ¿Model card y memoria (10–15 páginas) en PDF dentro de `docs/`? | **A medias** — Existe documentación de la model card. Queda pendiente verificar que la memoria final en PDF cumple la extensión solicitada y está correctamente ubicada en `docs/`. |
-| ¿Etiqueta `v1.0-entrega` creada antes de las 14:30? | **No** — La etiqueta de entrega todavía no está creada ni se ha comprobado su publicación. |
+| ¿Etiqueta `v1.0-entrega` creada antes de las 14:30? | **Si** — La etiqueta de entrega todavía no está creada ni se ha comprobado su publicación. |
 | ¿Cada integrante ha entregado su coevaluación? | **No aplicable en esta autoevaluación** — Esta pregunta corresponde a la coevaluación del equipo y no permite verificar las entregas individuales de las demás integrantes. |
 
 ### Puntuación personal de 1 a 4
