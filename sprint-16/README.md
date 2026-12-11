@@ -62,10 +62,9 @@ Los resultados obtenidos sobre el conjunto de prueba (TEST) son:
 
 También se realiza un análisis de los errores de clasificación, identificándose 208 imágenes clasificadas incorrectamente.
 
-Se presta especial atención a la clase Early blight, cuyo recall inicial en TEST fue del 74,42 %. Se estudia un ajuste del umbral de decisión utilizando exclusivamente las predicciones OOF del conjunto de entrenamiento. El umbral seleccionado fue 0,46.
+Se presta especial atención a la clase Early blight, cuyo recall inicial en TEST fue del 74,42 %. Durante la experimentación se estudió un ajuste del umbral de decisión utilizando exclusivamente las predicciones OOF del conjunto de entrenamiento. El umbral seleccionado fue 0,46.
 
-Tras aplicar este ajuste al conjunto de prueba, el recall de Early blight alcanza el 74,88 % y el F1 macro pasa del 92,70 % al 92,81 %.
-
+En la evaluación experimental, este ajuste permitió alcanzar un recall de Early blight del 74,88 % y un F1 macro del 92,81 %. Sin embargo, este ajuste no está integrado en el demostrador entregado: la aplicación utiliza directamente las predicciones del modelo de Regresión Logística, sin aplicar el umbral 0,46. Por tanto, las métricas del ajuste se presentan como resultado experimental y no como resultado del funcionamiento actual de la aplicación.
 El cuaderno incluye también el análisis mediante bootstrap estratificado, con 300 remuestreos y semilla 42, para estudiar la variabilidad de las métricas.
 
 ### Documentación del proyecto
