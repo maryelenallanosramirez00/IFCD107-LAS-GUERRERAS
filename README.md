@@ -132,6 +132,8 @@ Lanzamiento de la aplicación:
 .\.venv\Scripts\python.exe -m streamlit run app.py
 Streamlit abrirá el demostrador en el navegador.
 
+**Aviso sobre MobileNetV2:** La primera vez que se ejecute el demostrador y se procesen imágenes, puede ser necesario descargar los pesos preentrenados oficiales de MobileNetV2 (DEFAULT). Para realizar esta descarga se necesita conexión a Internet. Una vez descargados y almacenados en la caché local, no será necesario volver a descargarlos en las siguientes ejecuciones, salvo que se elimine dicha caché.
+
 7. Demostrador AgroVisión IA
 La aplicación permite:
 
