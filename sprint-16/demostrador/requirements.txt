@@ -1,4 +1,4 @@
-# Entorno compatible con el Visual Studio Code del aula: Python 3.11.x
+# Entorno compatible: Python 3.11.15
 # IMPORTANTE: el Pipeline joblib se guardó con scikit-learn 1.6.1.
 numpy==2.2.6
 scikit-learn==1.6.1
