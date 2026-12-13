@@ -191,3 +191,15 @@ Pruebas automatizadas y manuales.
 Las Guerreras – IFCD107
 
 https://github.com/maryelenallanosramirez00/IFCD107-LAS-GUERRERAS
+
+
+## Revisión con la rúbrica
+
+Prueba en limpio del demostrador (revisión docente, 13/12/2026, clon nuevo de GitHub, commit `4f96002`, Linux, Python 3.13.18 con las versiones de `sprint-16/demostrador/requirements.txt`):
+
+- `comprobar_entorno.py`: todas las dependencias disponibles.
+- `pytest -q` desde `sprint-16/demostrador/`: 21 pruebas superadas, 0 saltadas.
+- `streamlit run app.py`: arranca sin errores.
+- No verificado en esa prueba: la predicción desde una foto (descarga de pesos de MobileNetV2 bloqueada en ese entorno).
+
+Pendiente del equipo: que una persona que no escribió este README repita la instalación con Python 3.11.15 y anote aquí quién la hizo y si algo falló.
