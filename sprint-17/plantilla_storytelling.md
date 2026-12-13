@@ -42,7 +42,7 @@ AgroVisión IA utiliza inteligencia artificial para clasificar imágenes de hoja
 
 AgroVisión IA es un prototipo que analiza imágenes de hojas de tomate y las clasifica en diez categorías. Hemos obtenido un F1 macro del 92,70 % en nuestro conjunto de prueba de 3.634 imágenes. El siguiente paso es comprobar su funcionamiento con fotografías reales y supervisión agronómica.
 
-**Resultado del test del ascensor:** [PENDIENTE: confirmar con una persona ajena al proyecto que comprende y puede repetir el mensaje con sus propias palabras].
+**Resultado del test del ascensor:** Correcto
 
 ---
 
