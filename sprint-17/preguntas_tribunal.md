@@ -2,7 +2,7 @@
 
 **Proyecto:** AgroVisión IA · Las Guerreras  
 **Finalidad:** documento de apoyo para preparar la defensa en equipo.  
-**Estado:** borrador para revisión conjunta; no sustituye la presentación ni el guion de defensa.
+**Estado:** terminado
 
 ## 1. ¿De dónde proceden las imágenes y cómo se distribuyeron?
 **Responsable: Marisol**
