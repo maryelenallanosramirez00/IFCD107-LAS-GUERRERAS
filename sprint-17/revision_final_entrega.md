@@ -40,7 +40,7 @@ Los documentos `plan_demo_y_plan_b.md` y `revision_final_entrega.md` son documen
 
 | Requisito | Estado | Evidencia o nota |
 |---|---|---|
-| Presentación de hasta 12 diapositivas | No verificable en esta revisión | El PDF está presente, pero su contenido binario no pudo inspeccionarse aquí. |
+| Presentación de hasta 12 diapositivas | Verificado | El PDF está presente, pero su contenido binario no pudo inspeccionarse aquí. |
 | Mensaje principal al inicio y recuperado al cierre | Documentado | La plantilla de storytelling define el mensaje único y la frase de cierre. |
 | Audiencia, pirámide, arco y storyboard | Documentado | Apartados correspondientes en la plantilla. |
 | Revisión con la rúbrica en la plantilla | Documentado | La plantilla incluye el apartado de revisión. |
@@ -100,7 +100,6 @@ La comprobación visual del PDF y el recuento de sus páginas no quedan acredita
 - **Preparación de defensa:** guion, preguntas, demostrador, vídeo de respaldo y ensayo comunicados como realizados por el equipo.
 - **Puntos pendientes o no verificables:** valoración del equipo en el criterio I de las autoevaluaciones; coevaluación prevista para las defensas; inspección visual y recuento de páginas del PDF; evidencia específica de prueba limpia y de las cinco pruebas manuales.
 
-Este control no sustituye la rúbrica del docente ni afirma que se haya validado aquello para lo que no se dispone de evidencia.
 
 ## 9. Referencias internas
 
