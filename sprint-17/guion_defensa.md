@@ -1,260 +1,227 @@
-# GUION DE DEFENSA · AGROVISIÓN IA
+# AGROVISIÓN IA
+## Guion oral · Defensa del Sprint 17
 
-**Sprint 17 · Las Guerreras**
+**Equipo:** Las Guerreras · **Defensa:** Marisol, Cande y Elena  
+**Duración prevista:** 12 minutos de exposición + 4 minutos de demostración = **16 minutos en total**.
 
-## Reparto de intervenciones
+## Mensaje central
 
--   **Marisol:** diapositivas 1, 2, 3 y 12.
--   **Cande:** diapositivas 4, 5, 6 y 7. Coordina las preguntas del
-    tribunal.
--   **Elena:** diapositivas 8, 9, 10 y 11. Realiza la demostración
-    práctica.
+AgroVisión IA utiliza inteligencia artificial para clasificar imágenes de hojas de tomate en diez categorías. Los resultados son prometedores en el conjunto de prueba, pero todavía se necesita validación con fotografías reales y supervisión profesional.
 
-------------------------------------------------------------------------
+**Criterio de rigor:** este guion distingue los resultados medidos de las propuestas futuras. No presenta el prototipo como diagnóstico agronómico ni atribuye al sistema capacidades que no han sido validadas.
 
-## DIAPOSITIVA 1 · Presentación del proyecto
+## Distribución de tiempos
 
-**Responsable: Marisol**
+La exposición oral de las 12 diapositivas está planificada para 12:00 minutos. La demostración se realiza dentro del bloque de la diapositiva 8 y dispone de 4:00 minutos adicionales.
+
+| N.º | Contenido | Ponente | Tiempo |
+|---:|---|---|---:|
+| 1 | Gancho y presentación | Marisol | 0:55 |
+| 2 | El problema | Marisol | 1:00 |
+| 3 | Objetivo y alcance | Marisol | 0:50 |
+| 4 | Los datos | Cande | 1:00 |
+| 5 | Cómo desarrollamos la solución | Cande | 1:15 |
+| 6 | Selección y resultados | Cande | 1:25 |
+| 7 | Qué aprende el modelo | Cande | 1:05 |
+| 8 | Demostrador + demo | Elena | 0:40 + 4:00 |
+| 9 | Análisis de errores | Elena | 1:00 |
+| 10 | Limitaciones y uso responsable | Elena | 1:15 |
+| 11 | Propuestas al cliente | Elena | 1:05 |
+| 12 | Cierre | Marisol | 0:30 |
+
+**Total exposición:** 12:00 · **Demostración:** 4:00 · **Total previsto:** 16:00.
+
+El tiempo del tribunal para preguntas puede ser adicional o estar incluido en el turno asignado; confirmadlo con el docente. El README del Sprint 17 indica un intervalo de defensa de 13 a 22 minutos según el equipo, no una duración fija.
+
+---
+
+## DIAPOSITIVA 1 · Los síntomas pueden parecerse: ¿puede ayudarnos la IA?
+
+**Interviene:** Marisol  
+**Tiempo objetivo:** 0:55
 
 Buenos días.
 
-Somos Las Guerreras y hoy vamos a presentar AgroVisión IA, un proyecto
-en el que hemos aplicado inteligencia artificial para analizar imágenes
-de hojas de tomate y clasificarlas en diez categorías.
+Los síntomas de las enfermedades del tomate pueden parecerse. ¿Podría la inteligencia artificial ayudarnos a analizar las hojas y orientar una primera clasificación?
 
-Nuestro objetivo ha sido desarrollar una herramienta que pueda ayudar a
-realizar una primera clasificación visual de posibles enfermedades del
-tomate.
+Esta es la pregunta que dio origen a nuestro proyecto. Somos Las Guerreras y hoy presentamos AgroVisión IA, una herramienta que utiliza inteligencia artificial para analizar imágenes de hojas de tomate y clasificarlas en diez categorías.
 
-A lo largo de la presentación explicaremos cómo hemos desarrollado el
-proyecto, qué resultados hemos obtenido y cuáles son sus limitaciones.
+Durante la presentación veremos qué problema abordamos, cómo construimos la solución, qué resultados obtuvimos, dónde presenta dificultades y qué pasos proponemos para seguir mejorándola.
 
-## DIAPOSITIVA 2 · El problema
+**Enlace con la siguiente diapositiva:** Para entender por qué nos planteamos esta pregunta, primero vamos a situarnos en el problema.
 
-**Responsable: Marisol**
+## DIAPOSITIVA 2 · Distinguir enfermedades solo por el aspecto de una hoja puede ser difícil
 
-Las enfermedades del tomate pueden presentar síntomas visuales parecidos
-en sus hojas.
+**Interviene:** Marisol  
+**Tiempo objetivo:** 1:00
 
-Esto puede dificultar su identificación, especialmente cuando se intenta
-distinguir unas enfermedades de otras únicamente mediante la
-observación.
+En una planta de tomate, distintas enfermedades pueden producir manchas, cambios de color o lesiones que visualmente se parecen.
 
-Por eso nos planteamos una pregunta: ¿podría la inteligencia artificial
-ayudarnos a analizar estas imágenes y clasificarlas?
+Por eso, observar una fotografía y decidir a qué problema corresponde no siempre es sencillo. Una clasificación equivocada puede orientar la atención hacia una categoría que no es la correcta.
 
-## DIAPOSITIVA 3 · Nuestro objetivo
+Nuestro proyecto no pretende sustituir la experiencia de agricultores ni el diagnóstico de profesionales. Nos preguntamos si un sistema de inteligencia artificial podría servir como apoyo inicial para ordenar y clasificar imágenes.
 
-**Responsable: Marisol**
+**Enlace con la siguiente diapositiva:** A partir de esa necesidad definimos un objetivo concreto para el prototipo.
 
-A partir de esta necesidad desarrollamos AgroVisión IA.
+## DIAPOSITIVA 3 · AgroVisión IA ofrece una primera clasificación entre diez categorías
 
-La herramienta analiza fotografías de hojas de tomate y las clasifica en
-diez categorías.
+**Interviene:** Marisol  
+**Tiempo objetivo:** 0:50
 
-Está pensada como un recurso de apoyo orientativo para agricultores y
-técnicos agrícolas, no como sustituto de un diagnóstico profesional.
+El objetivo fue desarrollar un prototipo capaz de recibir una imagen de una hoja de tomate y asignarla a una de las diez categorías contempladas en los datos de entrenamiento.
 
-Ahora vamos a explicar de dónde proceden las imágenes y cómo hemos
-construido el sistema.
+La finalidad es ofrecer una orientación inicial que pueda revisarse, no emitir un diagnóstico definitivo ni recomendar tratamientos.
 
-## DIAPOSITIVA 4 · Los datos
+Para construirlo necesitábamos imágenes etiquetadas y separadas correctamente. Cande va a explicar ahora qué datos utilizamos y cómo organizamos el trabajo.
 
-**Responsable: Cande**
+**Enlace con la siguiente diapositiva:** Cede la palabra a Cande.
 
-Para desarrollar el proyecto utilizamos el conjunto de imágenes
-PlantVillage.
+## DIAPOSITIVA 4 · El proyecto se entrenó y evaluó con 18.160 imágenes
 
-Trabajamos con un total de 18.160 imágenes, distribuidas en diez
-categorías.
+**Interviene:** Cande  
+**Tiempo objetivo:** 1:00
 
-Las dividimos en tres conjuntos: 11.612 imágenes para entrenamiento,
-2.914 para validación y 3.634 para las pruebas finales.
+Para desarrollar AgroVisión IA utilizamos el conjunto de imágenes PlantVillage. En total trabajamos con 18.160 imágenes distribuidas en diez categorías.
 
-Esta separación nos permitió entrenar el modelo y evaluar posteriormente
-su rendimiento con imágenes que no había utilizado durante el
-entrenamiento.
+Separamos los datos en tres grupos: 11.612 imágenes para entrenamiento, 2.914 para validación y 3.634 para el conjunto de prueba, o TEST.
 
-## DIAPOSITIVA 5 · Cómo desarrollamos la solución
+Esta separación permite entrenar el modelo y después medir su rendimiento con imágenes reservadas para la evaluación final. Es importante señalar que estos datos proceden de PlantVillage: no equivalen a una validación independiente con fotografías tomadas en explotaciones agrícolas.
 
-**Responsable: Cande**
+**Enlace con la siguiente diapositiva:** Con los datos preparados, el siguiente paso fue transformar las imágenes en información que un clasificador pudiera utilizar.
 
-Para construir AgroVisión IA seguimos un proceso de extracción de
-características y clasificación.
+## DIAPOSITIVA 5 · MobileNetV2 extrae la información visual y se estudiaron cinco algoritmos
 
-Primero utilizamos MobileNetV2, una red neuronal que analiza las
-imágenes y extrae información visual. De cada imagen obtenemos 1.280
-características numéricas.
+**Interviene:** Cande  
+**Tiempo objetivo:** 1:15
 
-Después estudiamos distintos algoritmos de clasificación.
+El proceso tiene dos partes. Primero utilizamos MobileNetV2, una red neuronal ya entrenada que analiza cada imagen y extrae información visual. En nuestro caso, cada imagen se representa mediante 1.280 valores numéricos, que llamamos características.
 
-En total exploramos cinco: Regresión Logística, Random Forest, SVM,
-MLPClassifier y Gradient Boosting.
+Después utilizamos esas características para entrenar algoritmos de clasificación. Exploramos cinco modelos: Regresión Logística, Random Forest, SVM, MLPClassifier y Gradient Boosting.
 
-Gradient Boosting fue un experimento adicional. Para la comparación
-principal mediante validación cruzada agrupada utilizamos los otros
-cuatro modelos.
+Para la comparación principal mediante validación cruzada agrupada de cinco particiones comparamos cuatro modelos: Regresión Logística, MLPClassifier, SVM y Random Forest. Gradient Boosting fue un experimento adicional y no forma parte de esa tabla comparativa principal.
 
-## DIAPOSITIVA 6 · Selección y resultados de los modelos
+Así pudimos comparar tanto el rendimiento como el coste de ejecución antes de seleccionar el modelo candidato.
 
-**Responsable: Cande**
+**Enlace con la siguiente diapositiva:** Veamos qué modelo seleccionamos y qué resultados obtuvo.
 
-Comparamos los cuatro modelos mediante validación cruzada agrupada de
-cinco particiones.
+## DIAPOSITIVA 6 · La Regresión Logística fue la mejor opción de la comparación principal
 
-La Regresión Logística obtuvo un F1 macro medio de 0,9257;
-MLPClassifier, 0,9243; SVM, 0,9064; y Random Forest, 0,7441.
+**Interviene:** Cande  
+**Tiempo objetivo:** 1:25
 
-Elegimos Regresión Logística porque obtuvo la mejor media y registró el
-menor tiempo de ejecución de los cuatro modelos comparados.
+Comparamos los cuatro modelos mediante validación cruzada agrupada de cinco particiones. La Regresión Logística obtuvo un F1 macro medio de 0,9257; MLPClassifier, 0,9243; SVM, 0,9064; y Random Forest, 0,7441.
 
-Después evaluamos el modelo seleccionado con el conjunto de TEST,
-formado por 3.634 imágenes.
+Seleccionamos Regresión Logística porque obtuvo la media más alta de F1 macro y el menor tiempo registrado entre esos cuatro modelos: 33,15 segundos en aquella ejecución experimental.
 
-Obtuvimos un accuracy del 94,28 % y un F1 macro del 92,70 %.
+Después evaluamos el modelo seleccionado en el conjunto TEST, formado por 3.634 imágenes que estaban reservadas para la evaluación final. Obtuvimos un accuracy del 94,28 %, una precisión macro del 92,52 %, un recall macro del 93,03 % y un F1 macro del 92,70 %.
 
-Estos resultados corresponden al conjunto de prueba utilizado; no
-significan que el sistema vaya a conseguir necesariamente el mismo
-rendimiento con fotografías tomadas en explotaciones agrícolas.
+El accuracy indica la proporción total de imágenes clasificadas correctamente. El F1 macro resume el equilibrio entre precisión y recall dando el mismo peso a cada categoría.
 
-## DIAPOSITIVA 7 · Qué aprende el modelo
+Estos resultados describen el comportamiento con nuestro conjunto de prueba. No garantizan que el mismo rendimiento se consiga con fotografías reales de campo.
 
-**Responsable: Cande**
+**Enlace con la siguiente diapositiva:** Además de medir el resultado, quisimos comprender qué información utiliza el sistema para clasificar.
 
-MobileNetV2 transforma cada fotografía en un conjunto de 1.280 valores
-numéricos que representan características visuales de la imagen.
+## DIAPOSITIVA 7 · El modelo transforma cada imagen en características antes de clasificarla
 
-A continuación, la Regresión Logística utiliza esos valores para asignar
-la imagen a una de las diez categorías.
+**Interviene:** Cande  
+**Tiempo objetivo:** 1:05
 
-También analizamos qué características y regiones de la imagen podían
-influir en las predicciones, mediante el estudio de características y el
-análisis por oclusión.
+Podemos resumir el funcionamiento así: MobileNetV2 analiza la fotografía y la convierte en un conjunto de 1.280 valores numéricos. La Regresión Logística utiliza esos valores para asignar la imagen a una de las diez categorías.
 
-Esto nos ayuda a estudiar el comportamiento del modelo, aunque no
-demuestra que una región concreta sea la causa de una enfermedad.
+También estudiamos la importancia de las características y realizamos análisis por oclusión. En este último análisis observamos cómo cambia la predicción cuando se ocultan partes de la imagen.
 
-Ahora veremos cómo se presenta el resultado al utilizar la aplicación.
+Estas técnicas ayudan a estudiar el comportamiento del modelo, pero no demuestran que una zona concreta de la hoja sea la causa de una enfermedad.
 
-## DIAPOSITIVA 8 · El demostrador
+Con esto explicado, pasamos de cómo funciona por dentro a cómo se utiliza desde la aplicación.
 
-**Responsable: Elena**
+**Enlace con la siguiente diapositiva:** Cande da paso a Elena para mostrar el demostrador.
 
-En esta diapositiva vemos una imagen de nuestra aplicación AgroVisión
-IA, desarrollada con Streamlit.
+## DIAPOSITIVA 8 · La aplicación permite cargar una imagen y obtener una clasificación
 
-El funcionamiento está planteado para que el usuario pueda cargar una
-imagen de una hoja de tomate y obtener una clasificación entre las diez
-categorías que contempla el modelo.
+**Interviene:** Elena  
+**Tiempo objetivo:** 0:40 de introducción + 4:00 de demostración
 
-La imagen de la diapositiva es ilustrativa. A continuación realizaremos
-la demostración práctica de la aplicación.
+Hemos preparado una aplicación con Streamlit para mostrar el flujo de uso de AgroVisión IA. El usuario carga una imagen de una hoja de tomate y la aplicación presenta la categoría que devuelve el modelo.
 
-### Demostración práctica de Elena
+La imagen que aparece en esta diapositiva es ilustrativa; no debe confundirse con una predicción obtenida en directo. Ahora voy a realizar la demostración práctica.
 
-1.  Abrir la aplicación.
-2.  Mostrar la pantalla inicial.
-3.  Seleccionar una imagen de hoja de tomate.
-4.  Ejecutar el análisis.
-5.  Mostrar la categoría que devuelve el modelo.
-6.  Explicar brevemente el resultado y recordar que es orientativo.
+**Enlace con la siguiente diapositiva:** Al terminar la demostración, Elena enlaza con el análisis de los resultados por categoría.
 
-**Si la aplicación falla:** pasar directamente al vídeo de respaldo, sin
-intentar solucionar problemas técnicos durante la exposición.
+**Indicación:** Si la aplicación falla, pasar directamente al vídeo de respaldo. No invertir tiempo de defensa en resolver incidencias técnicas. Las puntuaciones que muestre la interfaz son orientativas y no deben describirse como probabilidades calibradas.
 
-## DIAPOSITIVA 9 · Análisis de errores
+### DEMOSTRACIÓN PRÁCTICA · 4:00
 
-**Responsable: Elena**
+**Responsable:** Elena
 
-Aunque los resultados generales han sido favorables, también hemos
-estudiado los errores y las diferencias de rendimiento entre categorías.
+| Tiempo | Acción |
+|---|---|
+| 0:00–0:30 | Abrir la aplicación y mostrar brevemente la pantalla inicial. |
+| 0:30–1:00 | Seleccionar una imagen de hoja de tomate preparada previamente. |
+| 1:00–1:40 | Ejecutar el análisis y esperar a que aparezca la clasificación. |
+| 1:40–2:40 | Mostrar la categoría devuelta y explicar qué significa: es la salida del modelo para esa imagen, no un diagnóstico confirmado. |
+| 2:40–3:30 | Comentar brevemente las otras puntuaciones que presenta la interfaz, sin llamarlas probabilidades calibradas ni garantías de acierto. |
+| 3:30–4:00 | Cerrar recordando que el resultado es orientativo y devolver la palabra al hilo de la presentación. |
 
-En esta diapositiva mostramos cuatro categorías seleccionadas entre las
-diez.
+**Plan B:** si la aplicación no responde, abrir directamente el vídeo de respaldo previamente comprobado. Presentarlo como grabación del funcionamiento, no como una ejecución en directo.
 
-Early blight obtuvo un recall del 74,42 %, Target Spot un 88,89 %,
-Septoria leaf spot un 91,10 % y Tomato mosaic virus un 98,48 %.
+## DIAPOSITIVA 9 · El rendimiento no es igual en todas las categorías
 
-Esto nos muestra que el modelo no funciona igual de bien en todas las
-categorías.
+**Interviene:** Elena  
+**Tiempo objetivo:** 1:00
 
-Por tanto, es importante analizar los errores y no quedarnos únicamente
-con el resultado global.
+Además del resultado global, analizamos el rendimiento por categoría. Esta diapositiva muestra cuatro de las diez categorías evaluadas.
 
-## DIAPOSITIVA 10 · Limitaciones y uso responsable
+En TEST, Early blight obtuvo un recall del 74,42 %; Target Spot, un 88,89 %; Septoria leaf spot, un 91,10 %; y Tomato mosaic virus, un 98,48 %.
 
-**Responsable: Elena**
+El recall indica qué proporción de los ejemplos reales de una categoría consigue recuperar el modelo. Por tanto, en Early blight el modelo deja sin identificar correctamente una parte mayor de los ejemplos que en las otras categorías que mostramos.
 
-También hemos identificado limitaciones que debemos tener en cuenta.
+Esto demuestra por qué no basta con presentar una única cifra global: también debemos observar los resultados y errores de cada categoría.
 
-La primera es que hemos trabajado con imágenes de PlantVillage y todavía
-necesitamos comprobar cómo responde el modelo ante fotografías reales
-tomadas en el campo, con distintas condiciones de iluminación, cámaras y
-fondos.
+**Enlace con la siguiente diapositiva:** Estas diferencias nos llevan a explicar con claridad los límites actuales del prototipo.
 
-La segunda es que existen diferencias de rendimiento entre categorías.
-Por ejemplo, Early blight presenta un recall inferior al de las otras
-tres categorías que mostramos.
+## DIAPOSITIVA 10 · El prototipo todavía necesita validación antes de utilizarse en campo
 
-La tercera es que el sistema contempla diez categorías conocidas. No
-hemos validado un mecanismo fiable que detecte imágenes desconocidas o
-que no pertenezcan a esas categorías.
+**Interviene:** Elena  
+**Tiempo objetivo:** 1:15
 
-Por eso proponemos ampliar la validación con fotografías reales, revisar
-las predicciones con profesionales y establecer controles antes de
-plantear un uso en campo.
+Hemos identificado varias limitaciones que es importante comunicar. La primera es el origen de los datos: hemos trabajado con PlantVillage y todavía no hemos demostrado que el rendimiento se mantenga con fotografías reales tomadas en explotaciones agrícolas, con distintas cámaras, fondos e iluminación.
 
-AgroVisión IA es un prototipo experimental. No debe utilizarse para
-emitir diagnósticos definitivos ni para prescribir tratamientos.
+La segunda es que el rendimiento varía entre categorías. Early blight presenta un recall del 74,42 % en la evaluación TEST que estamos mostrando.
 
-## DIAPOSITIVA 11 · Qué proponemos al cliente
+La tercera es que el sistema contempla diez categorías conocidas. No hemos validado un mecanismo fiable para detectar imágenes desconocidas o para abstenerse de clasificarlas. Una imagen que no corresponda a esas categorías podría recibir igualmente una etiqueta conocida.
 
-**Responsable: Elena**
+Además, las puntuaciones de la interfaz no están demostradas como probabilidades calibradas. Por eso AgroVisión IA debe considerarse un prototipo experimental: no sirve para emitir diagnósticos definitivos ni para prescribir tratamientos.
 
-A partir de nuestro trabajo proponemos tres acciones.
+La revisión humana y la validación externa son pasos necesarios antes de plantear un uso en condiciones reales.
 
-La primera es ampliar el conjunto de datos incorporando fotografías
-reales de explotaciones agrícolas y diferentes condiciones de captura.
+**Enlace con la siguiente diapositiva:** A partir de estas limitaciones hemos definido tres acciones prioritarias.
 
-La segunda es mejorar el rendimiento de las categorías que presentan más
-dificultades, especialmente Early blight.
+## DIAPOSITIVA 11 · El siguiente paso es ampliar los datos, mejorar y validar en campo
 
-Y la tercera es validar la herramienta en condiciones reales, con la
-supervisión de técnicos agrónomos.
+**Interviene:** Elena  
+**Tiempo objetivo:** 1:05
 
-Creemos que estos pasos son necesarios para avanzar desde un prototipo
-académico hacia una herramienta que pueda evaluarse en un entorno
-agrícola real.
+Nuestra primera propuesta es ampliar el conjunto de datos con fotografías reales de explotaciones agrícolas, tomadas con distintas cámaras, condiciones de luz, fondos y estados de las plantas.
 
-## DIAPOSITIVA 12 · Cierre
+La segunda es estudiar cómo mejorar las categorías que presentan más dificultades, especialmente Early blight, y comprobar cualquier mejora con una evaluación rigurosa.
 
-**Responsable: Marisol**
+La tercera es validar el sistema en condiciones reales con la supervisión de técnicos agrónomos. Esa validación debe permitir conocer cuándo funciona, cuándo se equivoca y en qué situaciones no debería utilizarse.
 
-Para terminar, queremos recordar nuestro mensaje principal:
+Son propuestas de trabajo futuro, no funciones que ya estén implementadas. Creemos que son los pasos necesarios para evaluar si el prototipo puede evolucionar hacia una herramienta de apoyo.
 
-AgroVisión IA aplica inteligencia artificial para analizar imágenes de
-hojas de tomate y clasificarlas en diez categorías.
+**Enlace con la siguiente diapositiva:** Para terminar, volvemos a la pregunta con la que abrimos la presentación.
 
-Hemos conseguido resultados favorables en nuestro conjunto de prueba,
-pero sabemos que todavía necesitamos validar la herramienta con
-fotografías reales y supervisión profesional.
+## DIAPOSITIVA 12 · La IA puede ayudar a clasificar, pero necesita validación profesional
 
-Ese es el siguiente paso para seguir mejorando el proyecto.
+**Interviene:** Marisol  
+**Tiempo objetivo:** 0:30
+
+Al principio nos preguntábamos si la inteligencia artificial podía ayudarnos a analizar las hojas y orientar una primera clasificación.
+
+Nuestro proyecto muestra que sí puede hacerlo en un conjunto de prueba: AgroVisión IA clasifica imágenes en diez categorías y obtuvo un F1 macro del 92,70 % en TEST.
+
+Pero el siguiente paso es imprescindible: validar con fotografías reales y supervisión profesional.
 
 Muchas gracias por vuestra atención.
 
-------------------------------------------------------------------------
-
-## Indicaciones para el equipo
-
--   Mantener un tono natural y explicar los términos técnicos con
-    palabras sencillas.
--   No presentar los resultados de TEST como garantía de rendimiento en
-    campo.
--   No confundir la imagen de la diapositiva 8 con la demostración
-    práctica.
--   Si falla la aplicación, utilizar el vídeo de respaldo.
--   Respetar el orden de las intervenciones y enlazar cada bloque con el
-    siguiente.
--   Cande coordina las preguntas del tribunal; las respuestas se
-    prepararán y repartirán entre las tres participantes.
+**Indicación:** Marisol recupera el gancho inicial y responde con un sí prudente, sin prometer diagnóstico ni uso en campo.
