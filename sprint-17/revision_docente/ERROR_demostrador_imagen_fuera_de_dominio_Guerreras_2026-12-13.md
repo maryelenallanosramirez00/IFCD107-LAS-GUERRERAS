@@ -19,10 +19,10 @@ Convención: **[Hecho]** = visto o medido; **[Inferencia]** = deducido, no compr
 | Gris liso (128,128,128) | Tizón tardío | 82,76 % | Alta | ninguno |
 | Blanco liso | Virus del rizado amarillo | 99,97 % | Alta | ninguno |
 | Ruido de color (no vegetal) | Moho de la hoja | 100,00 % | Alta | ninguno |
-| Foto del docente `1137510818414511977.jpg` (el docente adjuntó después una imagen que parece ser esta: una hoja de ejercicios «Multiplication Facts»; identidad no confirmada) | Mancha foliar por Septoria | 100,00 % | Alta | ninguno |
+| Foto del docente `1137510818414511977.jpg` (hoja de ejercicios «Multiplication Facts»; identidad confirmada por el docente) | Mancha foliar por Septoria | 100,00 % | Alta | ninguno |
 
   **Siete de siete** entradas, ninguna hoja de tomate, reciben una de las diez enfermedades con nivel «Alta» y sin ningún aviso. La captura original mostraba 100,0 % (redondeo de la app); el script da 99,99 % para el mismo fichero.
-  Límite: tabla copiada del terminal del docente, no ejecutada por mí. **[Pendiente]** El docente adjuntó una hoja de ejercicios de multiplicación y es probable que sea la del `.jpg`, pero no lo ha confirmado.
+  Límite: tabla copiada del terminal del docente, no ejecutada por mí. El `.jpg` es una hoja de ejercicios de multiplicación (confirmado por el docente).
 - **[Límite, antes de esa medida]** Yo **no pude reproducir el caso de extremo a extremo (foto → predicción)** en este entorno. `analizar_imagen` descarga los pesos de MobileNetV2 de `download.pytorch.org`, y el proxy de este entorno los bloquea (403). Los pesos de Hugging Face no son los mismos (no son los de torchvision `DEFAULT`) y las características 1.280 serían distintas, así que no los he sustituido. Los resultados con el modelo real son los de la tabla anterior, medidos en el equipo del docente.
 - **[Hecho]** Sí medí el clasificador final (`modelo/agrovision_modelo_final.joblib`) sobre sus propias características, sin imágenes:
 
