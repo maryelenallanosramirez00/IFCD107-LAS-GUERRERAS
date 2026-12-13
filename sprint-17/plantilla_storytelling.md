@@ -258,14 +258,12 @@ El equipo ha revisado el contenido, las cifras, las explicaciones y los material
 
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que se ha comprobado |
 |---|---:|---|
-| Corrección técnica | 3 | comprobar las doce diapositivas y contrastar tres cifras con la memoria congelada. |
-| Reproducibilidad | 3 | dejar constancia de quién revisó la documentación y comprobó el procedimiento de la demostración. |
-| Análisis y comunicación al cliente | 3 | indicar si una persona ajena al proyecto comprendió el mensaje principal y si la exposición transmitió las conclusiones. |
-| IA responsable | 3 | 3comprobar que se comunicaron las limitaciones, los riesgos y el uso de IA generativa3]. |
+| Corrección técnica | 3 | Se han contrastado las cifras de la presentación con los resultados finales de Sprint 16. Se mantienen diferenciadas las métricas de validación cruzada y las del conjunto TEST. Se han respetado los resultados: 94,28 % de accuracy y 92,70 % de F1 macro. |
+| Reproducibilidad | 3 | Se ha revisado el procedimiento de instalación y ejecución del demostrador. La revisión docente de Sprint 16 documenta que las 21 pruebas automáticas finalizaron correctamente y que Streamlit arrancó sin errores en un entorno Linux. |
+| Análisis y comunicación al cliente | 3 | La presentación explica la comparación de modelos, los resultados obtenidos, las diferencias de rendimiento entre categorías y las limitaciones del prototipo. También incluye tres acciones de mejora priorizadas y propuestas para avanzar hacia una validación en campo. |
+| IA responsable | 3 | Se identifican los riesgos de falta de generalización a fotografías reales, diferencias de rendimiento entre categorías y clasificación forzada de imágenes desconocidas. Se propone supervisión humana y validación con profesionales agrónomos, sin presentar el prototipo como diagnóstico definitivo. |
 
 **Lo primero que mejoraríamos:**
-
-**Mejora concreta identificada durante la revisión con la rúbrica:**
 
 Reforzar la validación del modelo con fotografías reales de hojas de tomate tomadas en condiciones de campo. Aunque el modelo ha obtenido un F1 macro del 92,70 % en el conjunto de prueba, todavía no se ha demostrado que mantenga ese rendimiento con imágenes reales. Como siguiente paso, proponemos recopilar fotografías de distintas condiciones de iluminación, fondos y estados de las hojas, y evaluarlas con la colaboración de personal técnico agrónomo.
 
