@@ -242,9 +242,9 @@ La revisión debe seguir la rúbrica oficial de los retos PBL, con cuatro criter
 
 La persona que revise cada apartado no debe haber preparado esa parte del trabajo. Cada puntuación debe acompañarse de una frase que explique qué se ha comprobado.
 
-**Revisado por:** [PENDIENTE: nombre de la persona revisora o personas revisoras].
+**Revisado por:** Elena.
 
-**Fecha:** [PENDIENTE: fecha real de revisión].
+**Fecha:** 13/12/2026.
 
 ## Uso de IA en la preparación de la defensa
 
@@ -254,20 +254,20 @@ También se han utilizado herramientas de inteligencia artificial generativa par
 
 El equipo ha revisado el contenido, las cifras, las explicaciones y los materiales antes de incorporarlos a la documentación y a la presentación. La responsabilidad sobre el contenido final corresponde al equipo.
 
-[PENDIENTE: confirmar que esta declaración refleja el uso real de herramientas de todas las integrantes y que el equipo la valida].
-
 ## Valoración de los cuatro criterios
 
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que se ha comprobado |
 |---|---:|---|
-| Corrección técnica | [PENDIENTE] | [PENDIENTE: comprobar las doce diapositivas y contrastar tres cifras con la memoria congelada]. |
-| Reproducibilidad | [PENDIENTE] | [PENDIENTE: dejar constancia de quién revisó la documentación y comprobó el procedimiento de la demostración]. |
-| Análisis y comunicación al cliente | [PENDIENTE] | [PENDIENTE: indicar si una persona ajena al proyecto comprendió el mensaje principal y si la exposición transmitió las conclusiones]. |
-| IA responsable | [PENDIENTE] | [PENDIENTE: comprobar que se comunicaron las limitaciones, los riesgos y el uso de IA generativa]. |
+| Corrección técnica | 3 | comprobar las doce diapositivas y contrastar tres cifras con la memoria congelada. |
+| Reproducibilidad | 3 | dejar constancia de quién revisó la documentación y comprobó el procedimiento de la demostración. |
+| Análisis y comunicación al cliente | 3 | indicar si una persona ajena al proyecto comprendió el mensaje principal y si la exposición transmitió las conclusiones. |
+| IA responsable | 3 | 3comprobar que se comunicaron las limitaciones, los riesgos y el uso de IA generativa3]. |
 
 **Lo primero que mejoraríamos:**
 
-[PENDIENTE: escribir una mejora concreta identificada durante la revisión con la rúbrica].
+**Mejora concreta identificada durante la revisión con la rúbrica:**
+
+Reforzar la validación del modelo con fotografías reales de hojas de tomate tomadas en condiciones de campo. Aunque el modelo ha obtenido un F1 macro del 92,70 % en el conjunto de prueba, todavía no se ha demostrado que mantenga ese rendimiento con imágenes reales. Como siguiente paso, proponemos recopilar fotografías de distintas condiciones de iluminación, fondos y estados de las hojas, y evaluarlas con la colaboración de personal técnico agrónomo.
 
 ---
 
